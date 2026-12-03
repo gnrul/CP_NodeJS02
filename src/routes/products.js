@@ -140,7 +140,7 @@ router.post('/:id/image', upload.single('image'), (req, res) => {
   }
 
   if (!req.file) {
-    return res.status(400).json({ error: 'Файл изображения не передан (поле image)' });
+    return res.status(400).json({ error: 'картинка не передана' });
   }
 
   product.imageUrl = `/uploads/products/${req.file.filename}`;

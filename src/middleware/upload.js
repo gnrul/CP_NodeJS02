@@ -17,7 +17,7 @@ function fileFilter(req, file, cb) {
   if (allowedTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    const err = new Error('Разрешены только файлы JPEG и PNG');
+    const err = new Error('Разрешены JPEG и PNG');
     err.status = 400;
     cb(err, false);
   }
@@ -26,7 +26,7 @@ function fileFilter(req, file, cb) {
 const upload = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 2 * 1024 * 1024 } // 2 МБ
+  limits: { fileSize: 2 * 1024 * 1024 }
 });
 
 module.exports = upload;
